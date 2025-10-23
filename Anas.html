@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Anas - Creative Design Expert</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(59, 130, 246, 0.6);
+            }
+        }
+
+        @keyframes pulse-scale {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .animate-slide-in-left {
+            animation: slideInLeft 0.8s ease-out forwards;
+        }
+
+        .animate-slide-in-right {
+            animation: slideInRight 0.8s ease-out forwards;
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .animate-glow {
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        .animate-pulse-scale {
+            animation: pulse-scale 2s ease-in-out infinite;
+        }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Hover Effects */
+        .hover-lift {
+            transition: all 0.3s ease;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.2);
+        }
+
+        /* Skill Cards */
+        .skill-card {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            background: rgba(59, 130, 246, 0.1);
+            border-color: rgba(59, 130, 246, 0.5);
+            transform: translateY(-5px);
+        }
+
+        /* Interest Badges */
+        .interest-badge {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .interest-badge:hover {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.2));
+            border-color: rgba(59, 130, 246, 0.6);
+            transform: scale(1.05);
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Navbar */
+        nav {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+        }
+
+        /* Section Divider */
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.3), transparent);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">A</span>
+                    </div>
+                    <span class="text-white font-semibold hidden sm:inline">Muhammad Anas</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="text-gray-300 hover:text-blue-400 transition">About</a>
+                    <a href="#skills" class="text-gray-300 hover:text-blue-400 transition">Skills</a>
+                    <a href="#experience" class="text-gray-300 hover:text-blue-400 transition">Experience</a>
+                    <a href="#interests" class="text-gray-300 hover:text-blue-400 transition">Interests</a>
+                    <a href="#contact" class="text-gray-300 hover:text-blue-400 transition">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center pt-20 px-4 relative overflow-hidden">
+        <!-- Animated Background Elements -->
+        <div class="absolute top-20 left-10 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-float"></div>
+        <div class="absolute bottom-20 right-10 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-float delay-200"></div>
+
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <div class="animate-fade-in-up">
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 text-white">
+                    Muhammad <span class="gradient-text">Anas</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-300 mb-4">Creative Design Expert</p>
+                <p class="text-gray-400 text-lg mb-8 max-w-2xl mx-auto">
+                    Blending artistic vision with technical expertise. Specializing in 3D design, animation, and digital marketing.
+                </p>
+            </div>
+
+            <div class="animate-fade-in-up delay-200 flex flex-col sm:flex-row gap-4 justify-center mb-12">
+                <a href="#contact" class="px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg font-semibold hover-lift">
+                    Get In Touch
+                </a>
+                <a href="#experience" class="px-8 py-3 border border-blue-500 text-blue-400 rounded-lg font-semibold hover-lift">
+                    View My Work
+                </a>
+            </div>
+
+            <!-- Location & Contact Info -->
+            <div class="animate-fade-in-up delay-300 flex flex-col sm:flex-row justify-center gap-6 text-gray-400 text-sm">
+                <div class="flex items-center justify-center gap-2">
+                    <span>📍</span>
+                    <span>Rawalpindi, Pakistan</span>
+                </div>
+                <div class="flex items-center justify-center gap-2">
+                    <span>📧</span>
+                    <span>anas1495@outlook.com</span>
+                </div>
+                <div class="flex items-center justify-center gap-2">
+                    <span>📱</span>
+                    <span>+92 312 570 2108</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4 relative">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold mb-12 text-center">
+                About <span class="gradient-text">Me</span>
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="animate-slide-in-left">
+                    <p class="text-gray-300 text-lg leading-relaxed mb-6">
+                        I'm a creative design expert with hands-on experience across 3D design, animation, video editing, and digital marketing. I bring ideas to life with strategic storytelling and bold visuals, blending artistic design with marketing insight.
+                    </p>
+                    <p class="text-gray-300 text-lg leading-relaxed mb-6">
+                        With a passion for learning new technologies and a background in computer science, I combine technical knowledge with creative excellence to deliver exceptional results.
+                    </p>
+                    <p class="text-gray-300 text-lg leading-relaxed">
+                        My work spans from brand identity creation to product visualization, always focusing on creating experiences that connect and convert.
+                    </p>
+                </div>
+
+                <div class="animate-slide-in-right">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="skill-card p-6 rounded-lg text-center hover-lift">
+                            <div class="text-4xl mb-3">🎨</div>
+                            <h3 class="font-semibold text-blue-400 mb-2">Design</h3>
+                            <p class="text-sm text-gray-400">Blender, Figma, Canva</p>
+                        </div>
+                        <div class="skill-card p-6 rounded-lg text-center hover-lift delay-100">
+                            <div class="text-4xl mb-3">🎬</div>
+                            <h3 class="font-semibold text-blue-400 mb-2">Animation</h3>
+                            <p class="text-sm text-gray-400">Motion Graphics, Video</p>
+                        </div>
+                        <div class="skill-card p-6 rounded-lg text-center hover-lift delay-200">
+                            <div class="text-4xl mb-3">📊</div>
+                            <h3 class="font-semibold text-blue-400 mb-2">Data</h3>
+                            <p class="text-sm text-gray-400">Power BI, Analytics</p>
+                        </div>
+                        <div class="skill-card p-6 rounded-lg text-center hover-lift delay-300">
+                            <div class="text-4xl mb-3">🚀</div>
+                            <h3 class="font-semibold text-blue-400 mb-2">Marketing</h3>
+                            <p class="text-sm text-gray-400">SEO, Ads, Social Media</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold mb-12 text-center">
+                Technical <span class="gradient-text">Skills</span>
+            </h2>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Design Tools -->
+                <div class="animate-fade-in-up">
+                    <div class="skill-card p-8 rounded-lg h-full">
+                        <h3 class="text-2xl font-bold text-blue-400 mb-6">Design Tools</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-center gap-3">
+                                <span class="w-2 h-2 bg-blue-500 rounded-full"></span>
+                                <span>Blender (3D Modeling)</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="w-2 h-2 bg-blue-500 rounded-full"></span>
+                                <span>Premiere Pro (Video)</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="w-2 h-2 bg-blue-500 rounded-full"></span>
+                                <span>Figma (UI/UX)</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="w-2 h-2 bg-blue-500 rounded-full"></span>
+                                <span>Canva (Graphics)</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Marketing & Data -->
+                <div class="animate-fade-in-up delay-100">
+                    <div class="skill-card p-8 rounded-lg h-full">
+                        <h3 class="text-2xl font-bold text-purple-400 mb-6">Marketing & Data</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-center gap-3">
+                                <span class="w-2 h-2 bg-purple-500 rounded-full"></span>
+                                <span>SEO Optimization</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="w-2 h-2 bg-purple-500 rounded-full"></span>
+                                <span>Ads Management</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="w-2 h-2 bg-purple-500 rounded-full"></span>
+                                <span>Social Media Marketing</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="w-2 h-2 bg-purple-500 rounded-full"></span>
+                                <span>Power BI Analytics</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Creative Expertise -->
+                <div class="animate-fade-in-up delay-200">
+                    <div class="skill-card p-8 rounded-lg h-full">
+                        <h3 class="text-2xl font-bold text-pink-400 mb-6">Creative Expertise</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-center gap-3">
+                                <span class="w-2 h-2 bg-pink-500 rounded-full"></span>
+                                <span>Motion Graphics</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="w-2 h-2 bg-pink-500 rounded-full"></span>
+                                <span>Animation</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="w-2 h-2 bg-pink-500 rounded-full"></span>
+                                <span>Product Visualization</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="w-2 h-2 bg-pink-500 rounded-full"></span>
+                                <span>Brand Identity</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 px-4">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold mb-12 text-center">
+                Professional <span class="gradient-text">Experience</span>
+            </h2>
+
+            <div class="space-y-8">
+                <!-- Experience Item 1 -->
+                <div class="animate-fade-in-up skill-card p-8 rounded-lg hover-lift">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-blue-400">Graphic Designer</h3>
+                            <p class="text-gray-400">Trillium InfoSec</p>
+                        </div>
+                        <span class="text-sm text-gray-500">May 2024 – Sept 2024</span>
+                    </div>
+                    <p class="text-gray-300">Designed marketing visuals, developed office mascot, revamped website interface, and managed event graphics.</p>
+                </div>
+
+                <!-- Experience Item 2 -->
+                <div class="animate-fade-in-up skill-card p-8 rounded-lg hover-lift delay-100">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-purple-400">Product Visualization Artist</h3>
+                            <p class="text-gray-400">Inter Wood Collaboration</p>
+                        </div>
+                        <span class="text-sm text-gray-500">2023</span>
+                    </div>
+                    <p class="text-gray-300">Created realistic 3D product renders, infographics, and six-angle EBC-style visuals for Amazon-ready listings.</p>
+                </div>
+
+                <!-- Experience Item 3 -->
+                <div class="animate-fade-in-up skill-card p-8 rounded-lg hover-lift delay-200">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-pink-400">Graphic Designer / Project Associate</h3>
+                            <p class="text-gray-400">Nashriyat Media House</p>
+                        </div>
+                        <span class="text-sm text-gray-500">Dec 2022 – Jun 2023</span>
+                    </div>
+                    <p class="text-gray-300">Created animations and branding assets, managed client projects and creative campaigns.</p>
+                </div>
+
+                <!-- Experience Item 4 -->
+                <div class="animate-fade-in-up skill-card p-8 rounded-lg hover-lift delay-300">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-blue-400">3D Character Designer</h3>
+                            <p class="text-gray-400">We.R.Play (Intern)</p>
+                        </div>
+                        <span class="text-sm text-gray-500">Aug 2022 – Nov 2022</span>
+                    </div>
+                    <p class="text-gray-300">Modelled, sculpted, and rigged 3D characters for animation sequences and prototypes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Interests Section -->
+    <section id="interests" class="py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold mb-12 text-center">
+                My <span class="gradient-text">Interests</span>
+            </h2>
+
+            <div class="grid md:grid-cols-5 gap-6">
+                <!-- Interest 1: Data Science -->
+                <div class="animate-fade-in-up">
+                    <div class="interest-badge p-8 rounded-lg text-center hover-lift h-full flex flex-col items-center justify-center">
+                        <div class="text-5xl mb-4">📊</div>
+                        <h3 class="text-xl font-bold text-blue-400 mb-2">Data Science</h3>
+                        <p class="text-sm text-gray-400">Analytics & Insights</p>
+                    </div>
+                </div>
+
+                <!-- Interest 2: Animation -->
+                <div class="animate-fade-in-up delay-100">
+                    <div class="interest-badge p-8 rounded-lg text-center hover-lift h-full flex flex-col items-center justify-center">
+                        <div class="text-5xl mb-4">🎬</div>
+                        <h3 class="text-xl font-bold text-purple-400 mb-2">Animation</h3>
+                        <p class="text-sm text-gray-400">Motion & Storytelling</p>
+                    </div>
+                </div>
+
+                <!-- Interest 3: Learning -->
+                <div class="animate-fade-in-up delay-200">
+                    <div class="interest-badge p-8 rounded-lg text-center hover-lift h-full flex flex-col items-center justify-center">
+                        <div class="text-5xl mb-4">🚀</div>
+                        <h3 class="text-xl font-bold text-pink-400 mb-2">New Tech</h3>
+                        <p class="text-sm text-gray-400">Continuous Learning</p>
+                    </div>
+                </div>
+
+                <!-- Interest 4: Football -->
+                <div class="animate-fade-in-up delay-300">
+                    <div class="interest-badge p-8 rounded-lg text-center hover-lift h-full flex flex-col items-center justify-center">
+                        <div class="text-5xl mb-4">⚽</div>
+                        <h3 class="text-xl font-bold text-green-400 mb-2">Football</h3>
+                        <p class="text-sm text-gray-400">Sports & Passion</p>
+                    </div>
+                </div>
+
+                <!-- Interest 5: Reading -->
+                <div class="animate-fade-in-up delay-400">
+                    <div class="interest-badge p-8 rounded-lg text-center hover-lift h-full flex flex-col items-center justify-center">
+                        <div class="text-5xl mb-4">📚</div>
+                        <h3 class="text-xl font-bold text-orange-400 mb-2">Reading</h3>
+                        <p class="text-sm text-gray-400">Knowledge & Growth</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interest Details -->
+            <div class="mt-16 grid md:grid-cols-2 gap-8">
+                <div class="animate-slide-in-left">
+                    <h3 class="text-2xl font-bold text-blue-400 mb-4">Why These Interests?</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        These interests define who I am as a professional and individual. Data Science fuels my analytical mindset, Animation drives my creative expression, and continuous learning keeps me at the forefront of technology. Football teaches me teamwork and discipline, while reading expands my perspective and knowledge.
+                    </p>
+                </div>
+                <div class="animate-slide-in-right">
+                    <h3 class="text-2xl font-bold text-purple-400 mb-4">How They Connect</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        Each interest complements my professional work. Data science enhances my marketing strategies, animation brings my designs to life, learning new technologies keeps my skills sharp, and my passions for football and reading provide balance and inspiration for creative thinking.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Certifications Section -->
+    <section class="py-20 px-4">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold mb-12 text-center">
+                Certifications & <span class="gradient-text">Education</span>
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="animate-fade-in-up">
+                    <h3 class="text-2xl font-bold text-blue-400 mb-6">Certifications</h3>
+                    <div class="space-y-4">
+                        <div class="skill-card p-4 rounded-lg">
+                            <p class="font-semibold text-white">Graphic Design & Animation</p>
+                            <p class="text-sm text-gray-400">NAMS</p>
+                        </div>
+                        <div class="skill-card p-4 rounded-lg">
+                            <p class="font-semibold text-white">Data Analyst</p>
+                            <p class="text-sm text-gray-400">IBM</p>
+                        </div>
+                        <div class="skill-card p-4 rounded-lg">
+                            <p class="font-semibold text-white">AI for Marketing & Strategy</p>
+                            <p class="text-sm text-gray-400">Davidson College</p>
+                        </div>
+                        <div class="skill-card p-4 rounded-lg">
+                            <p class="font-semibold text-white">Game Designing</p>
+                            <p class="text-sm text-gray-400">Unreal Engine × HP</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="animate-fade-in-up delay-100">
+                    <h3 class="text-2xl font-bold text-purple-400 mb-6">Education</h3>
+                    <div class="space-y-4">
+                        <div class="skill-card p-4 rounded-lg">
+                            <p class="font-semibold text-white">BS Computer Science</p>
+                            <p class="text-sm text-gray-400">COMSATS University Islamabad (In Progress)</p>
+                        </div>
+                        <div class="skill-card p-4 rounded-lg">
+                            <p class="font-semibold text-white">Intermediate in Computer Science</p>
+                            <p class="text-sm text-gray-400">Punjab College, Rawalpindi (2019–2021)</p>
+                        </div>
+                        <div class="skill-card p-4 rounded-lg">
+                            <p class="font-semibold text-white">Languages</p>
+                            <p class="text-sm text-gray-400">English (Proficient) • Urdu (Native)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                Let's <span class="gradient-text">Connect</span>
+            </h2>
+            <p class="text-gray-300 text-lg mb-12">
+                I'm always interested in hearing about new projects and opportunities. Feel free to reach out!
+            </p>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <a href="mailto:anas1495@outlook.com" class="animate-fade-in-up skill-card p-8 rounded-lg hover-lift text-center">
+                    <div class="text-4xl mb-4">📧</div>
+                    <h3 class="font-semibold text-blue-400 mb-2">Email</h3>
+                    <p class="text-gray-400 text-sm break-all">anas1495@outlook.com</p>
+                </a>
+
+                <a href="tel:+923125702108" class="animate-fade-in-up skill-card p-8 rounded-lg hover-lift text-center delay-100">
+                    <div class="text-4xl mb-4">📱</div>
+                    <h3 class="font-semibold text-purple-400 mb-2">Phone</h3>
+                    <p class="text-gray-400 text-sm">+92 312 570 2108</p>
+                </a>
+
+                <div class="animate-fade-in-up skill-card p-8 rounded-lg hover-lift text-center delay-200">
+                    <div class="text-4xl mb-4">📍</div>
+                    <h3 class="font-semibold text-pink-400 mb-2">Location</h3>
+                    <p class="text-gray-400 text-sm">Rawalpindi, Pakistan</p>
+                </div>
+            </div>
+
+            <!-- Social Links -->
+            <div class="animate-fade-in-up flex justify-center gap-6 mb-12">
+                <a href="#" class="w-12 h-12 rounded-full bg-blue-500/20 border border-blue-500/50 flex items-center justify-center hover:bg-blue-500/40 transition">
+                    <span class="text-xl">💼</span>
+                </a>
+                <a href="#" class="w-12 h-12 rounded-full bg-purple-500/20 border border-purple-500/50 flex items-center justify-center hover:bg-purple-500/40 transition">
+                    <span class="text-xl">🎨</span>
+                </a>
+                <a href="#" class="w-12 h-12 rounded-full bg-pink-500/20 border border-pink-500/50 flex items-center justify-center hover:bg-pink-500/40 transition">
+                    <span class="text-xl">📸</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-blue-500/10 py-8 px-4">
+        <div class="max-w-6xl mx-auto text-center text-gray-400 text-sm">
+            <p>© 2025 Muhammad Anas. All rights reserved. | Crafted with creativity and passion.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-fade-in-up, .animate-slide-in-left, .animate-slide-in-right').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.8s ease-out, transform 0.8s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
